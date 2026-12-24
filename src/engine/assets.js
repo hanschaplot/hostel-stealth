@@ -95,7 +95,7 @@ export class AssetManager {
   }
 
   async _loadTextureSet(name) {
-    const base = `/assets/textures/${name}`;
+    const base = `${import.meta.env.BASE_URL}assets/textures/${name}`;
     const aniso = this.quality?.anisotropy ?? 4;
     const maxSize = this.quality?.textureMaxSize ?? 1024;
 
@@ -164,7 +164,7 @@ export class AssetManager {
   }
 
   async _loadModel(name) {
-    const url = `/assets/models/${name}.glb`;
+    const url = `${import.meta.env.BASE_URL}assets/models/${name}.glb`;
     try {
       const gltf = await new Promise((resolve, reject) => {
         this.gltfLoader.load(url, resolve, undefined, reject);
